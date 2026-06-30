@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectio Divina Daily — Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #9ba1a6;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card h2 {
+            color: #d4af37;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 1.6rem;
+        }
+
+        .card p, .card li {
+            color: #c0c0c0;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+
+        .contact-link {
+            color: #d4af37;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            transition: border-color 0.3s;
+        }
+
+        .contact-link:hover {
+            border-bottom-color: #d4af37;
+        }
+
+        .privacy-highlight {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .privacy-highlight p {
+            margin: 0;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #687076;
+            font-size: 0.9rem;
+        }
+
+        .cross-symbol {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="cross-symbol">✝</div>
+            <h1>Lectio Divina Daily</h1>
+            <p>Support &amp; Privacy</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">🔒</span> Privacy Policy</h2>
+            <div class="privacy-highlight">
+                <p>Lectio Divina Daily does <strong>not</strong> collect, store, or share any personal data.</p>
+            </div>
+            <p>Our app operates entirely on your device. We believe your spiritual journey is personal and private.</p>
+            <ul>
+                <li>No personal information is collected</li>
+                <li>No usage analytics or tracking</li>
+                <li>No third-party advertising</li>
+                <li>No account or registration required</li>
+                <li>No data is transmitted to external servers</li>
+                <li>All favorites and settings are stored locally on your device only</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">📧</span> Contact &amp; Support</h2>
+            <p>If you have questions, suggestions, or need assistance, please reach out to us:</p>
+            <p><strong>Email:</strong> <a href="mailto:filipetavares@terra.com.br" class="contact-link">filipetavares@terra.com.br</a></p>
+            <p>We typically respond within 48 hours. Your feedback helps us improve the app for the entire community.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+            <ul>
+                <li><strong>Is the app free?</strong> — Yes, Lectio Divina Daily is completely free with no in-app purchases or subscriptions.</li>
+                <li><strong>Does it work offline?</strong> — Daily verses and favorites work offline. Bible chapter reading requires an internet connection.</li>
+                <li><strong>What languages are supported?</strong> — Portuguese, Spanish, Italian, French, English, Polish, Latin (Vulgata), and Aramaic.</li>
+                <li><strong>Where do proceeds go?</strong> — All proceeds from this app are donated to Church-supported social projects helping those in need.</li>
+                <li><strong>How do I change the language?</strong> — Go to Settings and select your preferred language from the list.</li>
+                <li><strong>Can I get notifications?</strong> — Yes, enable daily verse notifications in Settings to receive a new verse each morning.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">🕊️</span> About Charitable Donations</h2>
+            <p>Lectio Divina Daily is a labor of love. This app was created to spread the Word of God and support those in need. <strong>All proceeds are donated to Church-supported social projects</strong> that provide food, shelter, and education to vulnerable communities.</p>
+            <p>By using and sharing this app, you are contributing to a greater mission of faith and charity.</p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Lectio Divina Daily. All rights reserved.</p>
+            <p style="margin-top: 8px;">Made with faith and love.</p>
+        </div>
+    </div>
+</body>
+</html>

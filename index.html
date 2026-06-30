@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectio Divina Daily — Daily Bible Verses with Renaissance Art</title>
+    <meta name="description" content="A beautiful Catholic Bible verse app with daily verses, Renaissance artwork, 8 languages, and all proceeds donated to charity.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 30%, #16213e 60%, #0f3460 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero .cross {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #9ba1a6;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #d4af37;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .app-store-btn {
+            display: inline-block;
+            margin-top: 24px;
+        }
+
+        .app-store-btn img {
+            height: 50px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 48px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .feature-card .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #d4af37;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #9ba1a6;
+            font-size: 0.95rem;
+        }
+
+        /* Languages Section */
+        .languages {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .languages h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .languages p {
+            color: #9ba1a6;
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
+
+        .lang-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .lang-pill {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Charity Section */
+        .charity {
+            padding: 60px 0;
+        }
+
+        .charity-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .charity-card .heart {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .charity-card h2 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .charity-card p {
+            color: #c0c0c0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .charity-card .highlight {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Screenshots Section */
+        .screenshots {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .screenshots h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 32px;
+        }
+
+        .screenshots-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 16px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .screenshot-placeholder {
+            width: 180px;
+            height: 360px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px;
+        }
+
+        .screenshot-placeholder .screen-icon {
+            font-size: 2.5rem;
+        }
+
+        .screenshot-placeholder .screen-label {
+            color: #9ba1a6;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 48px 24px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .footer p {
+            color: #687076;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+            .charity-card {
+                padding: 32px 24px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="cross">✝</div>
+        <h1>Lectio <span>Divina</span> Daily</h1>
+        <p class="tagline">A beautiful daily Bible verse experience with Renaissance artwork, 8 languages, and a mission of charity.</p>
+        <div class="badge">100% Free — All Proceeds Donated to Charity</div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>365 Daily Verses</h3>
+                    <p>A carefully curated verse for each day of the year, with full Bible chapter reading access.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Renaissance Artwork</h3>
+                    <p>Each verse is paired with stunning Renaissance-era sacred art, creating a contemplative atmosphere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>8 Languages</h3>
+                    <p>Read in Portuguese, Spanish, Italian, French, English, Polish, Latin (Vulgata), or Aramaic.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Daily Notifications</h3>
+                    <p>Receive a gentle reminder each morning with the verse of the day. Apple Watch compatible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Share as Stories</h3>
+                    <p>Create beautiful Instagram and WhatsApp story images with 5 elegant templates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Reading Statistics</h3>
+                    <p>Track your daily reading streak, view monthly heatmaps, and see your spiritual growth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Thematic Categories</h3>
+                    <p>Browse verses by theme: Love, Faith, Hope, Gratitude, Peace, Wisdom, Strength, and Comfort.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✍️</div>
+                    <h3>Personal Reflections</h3>
+                    <p>Write and save your daily reflections alongside each verse for a deeper spiritual practice.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Verse Search</h3>
+                    <p>Search all 365 verses by keyword or theme to find exactly the inspiration you need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="languages">
+        <div class="container">
+            <h2>Available in 8 Languages</h2>
+            <p>Experience the Word of God in your preferred language</p>
+            <div class="lang-grid">
+                <span class="lang-pill">🇧🇷 Português</span>
+                <span class="lang-pill">🇪🇸 Español</span>
+                <span class="lang-pill">🇮🇹 Italiano</span>
+                <span class="lang-pill">🇫🇷 Français</span>
+                <span class="lang-pill">🇬🇧 English</span>
+                <span class="lang-pill">🇵🇱 Polski</span>
+                <span class="lang-pill">🇻🇦 Latina (Vulgata)</span>
+                <span class="lang-pill">Aramaic</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots">
+        <div class="container">
+            <h2>App Preview</h2>
+            <div class="screenshots-scroll">
+                <div class="screenshot-placeholder">
+                    <span class="screen-icon">🌅</span>
+                    <span class="screen-label">Daily Verse with Renaissance Art</span>
+                </div>
+                <div class="screenshot-placeholder">
+                    <span class="screen-icon">📅</span>
+                    <span class="screen-label">Calendar View</span>
+                </div>
+                <div class="screenshot-placeholder">
+                    <span class="screen-icon">📚</span>
+                    <span class="screen-label">Bible Chapter Reader</span>
+                </div>
+                <div class="screenshot-placeholder">
+                    <span class="screen-icon">⭐</span>
+                    <span class="screen-label">Favorites Collection</span>
+                </div>
+                <div class="screenshot-placeholder">
+                    <span class="screen-icon">📊</span>
+                    <span class="screen-label">Reading Statistics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charity -->
+    <section class="charity">
+        <div class="container">
+            <div class="charity-card">
+                <div class="heart">🙏</div>
+                <h2>A Mission of Faith &amp; Charity</h2>
+                <p>Lectio Divina Daily is more than an app — it is a <span class="highlight">mission of love</span>. This app was created to spread the Word of God and support those in need. <span class="highlight">All proceeds are donated to Church-supported social projects</span> that provide food, shelter, and education to vulnerable communities around the world.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><a href="support.html">Support &amp; Privacy Policy</a></p>
+        <p>Contact: <a href="mailto:filipetavares@terra.com.br">filipetavares@terra.com.br</a></p>
+        <p>&copy; 2025 Lectio Divina Daily. All rights reserved.</p>
+        <p style="margin-top: 12px; font-style: italic; color: #9ba1a6;">"Thy word is a lamp unto my feet, and a light unto my path." — Psalm 119:105</p>
+    </footer>
+</body>
+</html>
